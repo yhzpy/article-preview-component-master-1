@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Article preview component</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #ecf2f8;
+    }
+    .container{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 17.0667vw;
+      width: 87.2vw;
+      height: 143.4667vw;
+      gap: 8.5333vw;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .container img{
+      width: 87.2vw;
+      height: 53.3333vw;
+      object-fit: cover;
+    }
+    .container .content{
+      display: flex;
+      flex-direction: column;
+      gap: 12.8vw;
+      width: 71.2vw;
+      height: 76.8vw;
+    }
+    .container .content .textBlock{
+      display: flex;
+      flex-direction: column;
+      gap: 6.4vw;  
+    }
+    .font1{
+      font-family: "Manrope",sans-serif;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: 0.25px;
+      font-weight: 700;
+      color: #48556a;
+    }
+    .font2{
+      font-family: "Manrope",sans-serif;
+      line-height: 1.4;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12%;
+      color: #6e8098;
+    }
+    .font3{
+      font-family: "Manrope",sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      letter-spacing: 0.12%;
+      font-weight: 700;
+      color: #48556a;
+    }
+    .font4{
+      font-family: "Manrope",sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      letter-spacing: 25%;
+      font-weight: 500;
+      color: #9daec2;
+    }
+    .human{
+      display: flex;
+      gap: 17.0667vw;
+    }
+    .human .profile{
+      display: flex;
+      gap: 4.2667vw;
+    }
+    .human .profile img{
+      width: 10.6667vw;
+      height: 10.6667vw;
+      border-radius: 50%;
+    }
+    .human .profile .profileTwo{
+      display: flex;
+      flex-direction: column;
+    }
+    .human a div{
+      width: 8.5333vw;
+      height: 8.5333vw;
+      background-color: #ecf2f8;
+      border-radius: 50%;
+      background-image: url(./images/icon-share.svg);
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    .container .share{
+      display:none;
+      width: 87.2vw;
+      height: 20.2667vw;
+      padding: 4.2667vw 8.5333vw;
+      background-color: #48556a;
+    }
+    .container .share .frame1{
+      display: flex;
+      align-items: center;
+      gap: 17.0667vw;
+    }
+    .container .share .frame2{
+      display: flex;
+      gap: 6.4vw;
+    }
+    .container .share .frame2 .imgs{
+      display: flex;
+      gap: 4.2667vw;
+    }
+    .container .share .frame2 .imgs img{
+      width: 5.3333vw;
+      height: 5.3333vw;
+    }
+    .container .share .frame1 a .div1{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 8.5333vw;
+      height: 8.5333vw;
+      border-radius: 50%;
+      background-color: #6e8098;
+    }
+    .container .share .frame1 a .div1 div{
+      width: 4vw;
+      height: 3.4667vw;
+      background-color: white;
+      mask-image: url(./images/icon-share.svg);
+      mask-position: center;
+      mask-repeat: no-repeat;
+      mask-size: contain;
+    }
+    @media (min-width:1440px){
+      .container{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      margin-top: 260px;
+      width: 730px;
+      height: 280px;
+      gap: 40px;
+      background-color: white;
+      border-radius: 10px;
+      overflow: visible;
+    }
+    .container img{
+      width: 285px;
+      height: 280px;
+      border-radius: 10px 0 0 10px;
+      object-fit: cover;
+    }
+    .container .content{
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 365px;
+      height: 220px;
+    }
+    .container .content .textBlock{
+      display: flex;
+      flex-direction: column;
+      gap: 24px;  
+    }
+    .human{
+      display: flex;
+      gap: 160px;
+    }
+    .human .profile{
+      display: flex;
+      gap: 16px;
+    }
+    .human .profile img{
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+    .human .profile .profileTwo{
+      display: flex;
+      flex-direction: column;
+    }
+    .human a div{
+      width: 32px;
+      height: 32px;
+      background-color: #ecf2f8;
+      border-radius: 50%;
+      background-image: url(./images/icon-share.svg);
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    .container .share{
+      display:none;
+      position: absolute;
+      left: 545px;
+      top: 50%;
+      flex-direction: column;
+      justify-content: center;
+      width: 248px;
+      height: 55px;
+      padding: 18px 38px;
+      background-color: #48556a;
+      border-radius: 10px;
+    }
+    .container .share .frame1{
+      display: flex;
+      align-items: center;
+     
+    }
+    .container .share .frame2{
+      width: 171px;
+      height: 20px;
+      display: flex;
+      gap: 24px;
+    }
+    .container .share .frame2 .imgs{
+      display: flex;
+      gap: 18px;
+    }
+    .container .share .frame2 .imgs img{
+      border-radius: 0;
+      width: 20px;
+      height: 20px;
+    }
+    .container .share .frame1 a .div1{
+      display:none;
+      justify-content: center;
+      align-items: center;
+      width: 8.5333vw;
+      height: 8.5333vw;
+      border-radius: 50%;
+      background-color: #6e8098;
+    }
+    .container .share .triangle{
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid #48556a;
+      position: absolute;
+      top: 100%;   
+      left: 50%;    
+      transform: translateX(-50%); 
+      display: block;
+    }
+
+    }
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="./images/drawers.jpg" alt="">
+    <div class="content">
+      <div class="textBlock">
+        <p class="font1">Shift the overall look and feel by adding these wonderful 
+           touches to furniture in your home</p>
+        <p class="font2">Ever been in a room and felt like something was missing? Perhaps 
+            it felt slightly bare and uninviting. I’ve got some simple tips 
+           to help you make any room feel complete.</p>
+      </div>
+      <div class="human">
+        <div class="profile">
+          <img src="./images/avatar-michelle.jpg" alt="">
+          <div class="profileTwo">
+            <p class="font3">Michelle Appleton</p>
+            <p class="font2">28 Jun 2020</p>
+          </div>
+        </div>
+        <a href="#">
+          <div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="share">
+      <div class="frame1">
+        <div class="frame2">
+          <p class="font4">SHARE</p>
+          <div class="imgs">
+            <img src="./images/icon-facebook.svg" alt="">
+            <img src="./images/icon-twitter.svg" alt="">
+            <img src="./images/icon-pinterest.svg" alt="">
+          </div>
+        </div>
+        <a href="#"><div class="div1"><div></div></div></a>
+      </div>
+      <div class="triangle"></div>
+    </div>
+  </div>
+  
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </div>
+  <script>
+    const btn = document.querySelector(".human a");
+    const human = document.querySelector(".human");
+    const share = document.querySelector(".container .share");
+
+    btn.addEventListener("pointerdown", function(e) {
+    const isLargeScreen = window.matchMedia('(min-width: 1440px)').matches;
+    
+    if (isLargeScreen) {
+      human.style.display = "flex";
+      share.style.display = "flex";
+    } else {
+      human.style.display = "none";
+      share.style.display = "flex";
+    }
+  });
+  </script>
+</body>
+</html>
